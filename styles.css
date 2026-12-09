@@ -1,6 +1,6 @@
 
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root {
     --blue: #184194;
@@ -13,8 +13,8 @@
     --white: #FFFFFF;
     --text: #526681;
     --border: #E3EBF4;
-    --font: 'DM Sans', sans-serif;
-    --heading: 'Manrope', sans-serif;
+    --font: 'Poppins', sans-serif;
+    --heading: 'Poppins', sans-serif;
     --shadow: 0 20px 55px rgba(11, 42, 102, 0.09);
 }
 
@@ -822,6 +822,35 @@ button {
     text-align: right;
 }
 
+/* PLATAFORMA: ARQUITECTURA Y EXPERIENCIA */
+.platform-section { background: var(--white); }
+.platform-heading { max-width: 760px; }
+.platform-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.platform-card { min-width: 0; min-height: 300px; position: relative; padding: 27px 22px 24px; background: #F7FAFD; border: 1px solid var(--border); border-radius: 16px; transition: transform .25s, box-shadow .25s; }
+.platform-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.platform-number { position: absolute; top: 22px; right: 22px; color: #9AAAC0; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+.platform-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 28px; color: var(--blue); background: var(--turquoise-light); border-radius: 14px; font-size: 25px; font-weight: 700; }
+.schedule-icon { background: var(--cream); }
+.challenge-icon { background: #E8F0FC; }
+.progress-icon { background: #E7F6F3; }
+.platform-card h3 { font-family: var(--heading); font-size: 17px; line-height: 1.4; }
+.platform-card p { margin-top: 12px; color: var(--text); font-size: 12px; line-height: 1.8; }
+.platform-detail { display: block; margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--border); color: var(--blue); font-size: 10px; font-weight: 700; line-height: 1.6; }
+.platform-community { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 55px; margin-top: 75px; padding: 35px; background: var(--sky); border-radius: 20px; }
+.community-copy h3 { max-width: 390px; margin-top: 18px; font-family: var(--heading); font-size: clamp(25px, 3vw, 35px); line-height: 1.25; letter-spacing: -1px; }
+.community-copy p { margin-top: 17px; color: var(--text); font-size: 13px; line-height: 1.9; }
+.community-photos { min-height: 310px; position: relative; }
+.community-photo { position: absolute; overflow: hidden; margin: 0; background: var(--white); border: 7px solid var(--white); border-radius: 17px; box-shadow: var(--shadow); }
+.community-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.community-photo figcaption { padding: 8px 9px 2px; color: var(--text); font-size: 10px; font-weight: 600; }
+.community-photo-main { width: 67%; height: 245px; top: 0; left: 0; transform: rotate(-3deg); }
+.community-photo-side { width: 48%; height: 190px; right: 0; bottom: 0; transform: rotate(4deg); }
+.privacy-note { display: flex; align-items: flex-start; gap: 18px; margin-top: 25px; padding: 23px 25px; background: #F7FAFD; border: 1px solid var(--border); border-radius: 14px; }
+.privacy-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; color: var(--blue); background: var(--turquoise-light); border-radius: 12px; font-size: 23px; }
+.privacy-note strong { font-family: var(--heading); font-size: 14px; }
+.privacy-note p { margin-top: 7px; color: var(--text); font-size: 11px; line-height: 1.8; }
+/* FIN DE PLATAFORMA */
+
 /* BENEFICIOS */
 
 .benefits-section {
@@ -1233,6 +1262,14 @@ button {
         font-size: 36px;
         letter-spacing: -1.5px;
     }
+
+    .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .platform-card { min-height: 280px; }
+    .platform-community { grid-template-columns: 1fr; gap: 28px; margin-top: 50px; padding: 25px; }
+    .community-photos { min-height: 270px; }
+    .community-photo-main { height: 215px; }
+    .community-photo-side { height: 165px; }
+    .privacy-note { padding: 19px; }
 
     .pillars-grid,
     .benefits-grid {
