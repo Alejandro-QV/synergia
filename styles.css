@@ -83,6 +83,13 @@ button {
     letter-spacing: -1.5px;
 }
 
+.brand-logo {
+    display: block;
+    width: 178px;
+    height: auto;
+    object-fit: contain;
+}
+
 .brand-symbol {
     width: 37px;
     height: 37px;
@@ -953,6 +960,10 @@ button {
 
 .footer-logo {
     color: var(--white);
+}
+
+.footer-logo .brand-logo {
+    width: 170px;
 }
 
 .footer-logo .brand-symbol {
