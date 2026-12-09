@@ -1,6 +1,100 @@
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Thin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100;
+    font-display: swap;
+}
 
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Light.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+}
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Regular.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Medium.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Bold.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Black.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-ThinItalic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-LightItalic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-Italic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-MediumItalic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-BoldItalic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LT Wave';
+    src: url('./fonts/LTWave-BlackItalic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 900;
+    font-display: swap;
+}
+
+500;600;700;800;900&display=swap');
 
 :root {
     --blue: #184194;
@@ -13,8 +107,8 @@
     --white: #FFFFFF;
     --text: #526681;
     --border: #E3EBF4;
-    --font: 'Poppins', sans-serif;
-    --heading: 'Poppins', sans-serif;
+    --font: 'LT Wave', sans-serif;
+    --heading: 'LT Wave', sans-serif;
     --shadow: 0 20px 55px rgba(11, 42, 102, 0.09);
 }
 
