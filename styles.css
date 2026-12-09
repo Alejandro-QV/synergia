@@ -1,3 +1,48 @@
+/* CONTENIDO DE LA LANDING SEGÚN PROPUESTA DE MARKETING SOCIAL */
+.evidence-section { background: var(--sky); }
+.evidence-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:42px; }
+.evidence-card { padding:26px 22px; background:#fff; border:1px solid var(--border); border-radius:16px; }
+.evidence-card strong { display:block; color:var(--blue); font-family:var(--heading); font-size:clamp(30px,3.4vw,43px); line-height:1.1; }
+.evidence-card p { margin-top:12px; color:var(--night); font-size:13px; line-height:1.65; }
+.evidence-card span { display:block; margin-top:16px; color:var(--text); font-size:10px; line-height:1.5; }
+.evidence-note { max-width:900px; margin-top:22px; color:var(--text); font-size:11px; line-height:1.7; }
+.food-planning-section { background:#fff; }
+.food-planning-grid { display:grid; grid-template-columns:1fr .9fr; align-items:center; gap:70px; }
+.food-planning-copy h2,.allies-content h2 { margin-top:20px; color:var(--night); font-family:var(--heading); font-size:clamp(32px,4vw,48px); line-height:1.15; letter-spacing:-1.5px; }
+.food-planning-copy h2 span,.allies-content h2 span { color:var(--blue); }
+.food-planning-copy>p { margin-top:18px; color:var(--text); font-size:14px; line-height:1.85; }
+.food-feature-list { display:grid; gap:14px; margin-top:25px; list-style:none; }
+.food-feature-list li { display:flex; gap:11px; color:var(--night); font-size:13px; line-height:1.6; }
+.food-feature-list li span { flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; color:var(--blue); background:var(--turquoise-light); border-radius:50%; font-weight:800; }
+.food-planning-copy .food-disclaimer { font-size:11px; font-style:italic; }
+.meal-preview { padding:25px; background:#F7FAFD; border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow); }
+.meal-preview-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; color:var(--blue); font-size:11px; font-weight:800; letter-spacing:1px; }
+.meal-week { padding:6px 9px; background:var(--cream); border-radius:20px; font-size:9px; }
+.meal-row { display:flex; align-items:center; gap:13px; padding:16px 0; border-top:1px solid var(--border); }
+.meal-emoji { width:40px; height:40px; display:grid; place-items:center; background:#fff; border-radius:12px; font-size:20px; }
+.meal-row div { display:grid; gap:4px; flex:1; }
+.meal-row strong { color:var(--night); font-size:13px; }
+.meal-row small { color:var(--text); font-size:10px; }
+.meal-time { color:var(--blue); font-size:10px; font-weight:700; white-space:nowrap; }
+.meal-preview-foot { padding-top:15px; border-top:1px solid var(--border); color:var(--text); font-size:10px; text-align:center; }
+.allies-section { background:var(--cream); }
+.allies-content { max-width:800px; text-align:center; }
+.allies-content p { max-width:680px; margin:18px auto 0; color:var(--text); font-size:14px; line-height:1.85; }
+.faq-section { background:#fff; }
+.faq-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:start; }
+.faq-grid .section-heading h2 { margin-top:18px; color:var(--night); font-family:var(--heading); font-size:clamp(34px,4vw,48px); line-height:1.15; }
+.faq-grid .section-heading p { margin-top:16px; color:var(--text); font-size:13px; line-height:1.8; }
+.faq-list details { padding:19px 0; border-bottom:1px solid var(--border); }
+.faq-list details:first-child { border-top:1px solid var(--border); }
+.faq-list summary { color:var(--night); font-size:14px; font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; }
+.faq-list summary::-webkit-details-marker { display:none; }
+.faq-list summary::after { content:"+"; color:var(--blue); font-size:20px; line-height:1; }
+.faq-list details[open] summary::after { content:"−"; }
+.faq-list details p { margin-top:12px; color:var(--text); font-size:12px; line-height:1.8; }
+@media(max-width:900px) { .evidence-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .food-planning-grid,.faq-grid { grid-template-columns:1fr; gap:35px; } }
+@media(max-width:560px) { .evidence-grid { grid-template-columns:1fr; } .meal-preview { padding:18px; } .meal-row { gap:9px; } .meal-row small { max-width:150px; } .meal-time { font-size:9px; } }
+/* FIN DE CONTENIDO DE LANDING */
+
 @font-face {
     font-family: 'LT Wave';
     src: url('./fonts/LTWave-Thin.woff2') format('woff2');
