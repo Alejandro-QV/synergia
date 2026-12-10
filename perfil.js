@@ -165,4 +165,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderSchedule();
     renderRetos();
+
+    // Cronograma de comidas: resaltar el día de hoy (lunes a viernes)
+    if (hoyIdx < 5) {
+        document.querySelectorAll('.mc-head[data-d="' + hoyIdx + '"], .mc-cell[data-d="' + hoyIdx + '"]').forEach(el => el.classList.add("is-today"));
+    }
+
+    // Banner de 30 días: avance según tu racha real
+    $("metaTxt").textContent = "Llevas " + Math.min(racha, 30) + " de 30 días";
+    $("metaBar").style.width = Math.min(racha / 30, 1) * 100 + "%";
 });
