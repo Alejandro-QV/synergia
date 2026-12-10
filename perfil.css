@@ -1,0 +1,58 @@
+/* ===== PÁGINA DE PERFIL ===== */
+.perfil-page { background: var(--sky); min-height: 100vh; }
+.perfil-nav { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.perfil-back { color: var(--blue); font-size: 14px; font-weight: 700; }
+.perfil-nav .button { min-height: 42px; }
+.perfil-main { padding-top: 36px; padding-bottom: 60px; }
+.perfil-hero { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; padding: 26px; background: var(--white); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
+.perfil-hero .avatar { flex: 0 0 84px; width: 84px; height: 84px; display: grid; place-items: center; color: var(--white); background: var(--blue); border-radius: 50%; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 5px var(--turquoise-light); }
+.perfil-datos { display: grid; gap: 4px; }
+.perfil-datos h1 { color: var(--night); font-family: var(--heading); font-size: clamp(24px, 4vw, 36px); line-height: 1.15; }
+.perfil-datos p { color: var(--text); font-size: 14px; }
+.perfil-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.perfil-page .p-card { padding: 24px; background: var(--white); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 8px 28px rgba(11, 42, 102, .045); }
+.perfil-page .p-card h2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--blue); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.perfil-page .p-wide { grid-column: 1 / -1; }
+.perfil-page .streak-big { color: var(--night); font-size: 15px; }
+.perfil-page .streak-big b { margin-right: 4px; color: var(--blue); font-size: 56px; line-height: 1; }
+.week-dots { display: flex; gap: 8px; margin-top: 18px; }
+.week-dots i { flex: 1; max-width: 42px; aspect-ratio: 1; display: grid; place-items: center; color: var(--text); background: var(--white); border: 1.5px solid var(--border); border-radius: 50%; font-size: 12px; font-style: normal; font-weight: 800; }
+.week-dots i.on { color: var(--night); background: var(--yellow); border-color: var(--yellow); }
+.week-dots i.today { box-shadow: 0 0 0 3px var(--turquoise-light); }
+.retos-count { padding: 4px 12px; color: var(--night); background: var(--turquoise-light); border-radius: 20px; font-size: 12px; letter-spacing: 0; }
+.retos-bar { height: 8px; margin-bottom: 14px; overflow: hidden; background: var(--sky); border-radius: 8px; }
+.retos-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--turquoise), var(--yellow)); transition: width .4s ease; }
+.retos-list { display: grid; gap: 8px; list-style: none; }
+.retos-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; background: var(--sky); border-left: 4px solid var(--night); border-radius: 10px; color: var(--night); font-size: 14px; }
+.retos-list small { min-width: 44px; color: var(--text); font-size: 12px; font-weight: 700; }
+.retos-list label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; }
+.retos-list input { width: 18px; height: 18px; accent-color: var(--blue); }
+.retos-list em { width: 100%; padding-left: 56px; color: var(--text); font-size: 12px; font-style: normal; }
+.food-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.plate-block { display: flex; align-items: center; gap: 20px; }
+.plate-sm { width: 120px; flex: 0 0 120px; box-shadow: 0 0 0 6px var(--white), 0 0 0 7px var(--border); }
+.plate-sm .plate-center { font-size: 22px; }
+.perfil-page .meal-donut { flex: 0 0 120px; width: 120px; height: 120px; }
+.perfil-page .meal-legend, .perfil-page .plate-legend { font-size: 13px; }
+.perfil-page .food-disclaimer { margin-top: 16px; color: var(--text); font-size: 12px; font-style: italic; }
+.sched-form { display: grid; grid-template-columns: 1fr 2fr 1.4fr 1fr 1fr auto; gap: 12px; align-items: end; }
+.sched-form .button { min-height: 48px; border: 0; cursor: pointer; font-family: inherit; }
+.sched-form .form-field input, .sched-form .form-field select { padding: 0 10px; }
+.perfil-page .form-status { min-height: 20px; margin-top: 10px; text-align: left; font-size: 13px; }
+.sched-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.sched-day { display: grid; gap: 8px; align-content: start; padding: 10px; background: #F7FAFD; border: 1px solid var(--border); border-radius: 12px; }
+.sched-day.is-today { border-color: var(--turquoise); box-shadow: 0 0 0 3px var(--turquoise-light); }
+.sched-day > strong { color: var(--night); font-size: 13px; }
+.sched-empty { color: var(--text); font-size: 12px; }
+.sched-chip { position: relative; display: grid; gap: 2px; padding: 8px 24px 8px 10px; background: var(--white); border-left: 4px solid var(--border); border-radius: 8px; color: var(--night); font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.sched-chip small { color: var(--text); font-size: 11px; font-weight: 600; }
+.sched-chip button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: transparent; color: var(--text); font: inherit; font-size: 16px; cursor: pointer; }
+.sched-chip button:hover { background: var(--turquoise-light); color: var(--night); }
+.t-clase { border-left-color: var(--blue); }
+.t-trabajo { border-left-color: var(--yellow); }
+.t-estudio { border-left-color: var(--turquoise); }
+.t-otro { border-left-color: var(--night); }
+.perfil-footer { padding: 24px 16px 36px; color: var(--text); font-size: 12px; text-align: center; }
+@media (max-width: 1000px) { .sched-form { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sched-title { grid-column: span 2; } .sched-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .perfil-grid, .food-row { grid-template-columns: 1fr; } .perfil-hero { flex-direction: column; text-align: center; } .perfil-back { display: none; } }
+@media (max-width: 520px) { .sched-form { grid-template-columns: 1fr 1fr; } .plate-block { flex-direction: column; align-items: flex-start; } .sched-board { grid-template-columns: 1fr; } }
