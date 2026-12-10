@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4ea2'/%3E%3Cpath d='M42 17C35 7 18 12 18 24c0 8 8 11 17 15 9 4 11 10 5 17-7 8-23 4-28-4' fill='none' stroke='%234abcc3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='10' r='5' fill='%23fcbf0a'/%3E%3C/svg%3E">
     <meta property="og:title" content="Synergia | Hábitos saludables">
     <meta property="og:description" content="Activa tu modo bienestar. Tu ritmo, tu equilibrio. Bienestar universitario.">
-    <link rel="stylesheet" href="styles.css?v=synergia-perfil-1">
+    <link rel="stylesheet" href="styles.css?v=synergia-perfil-2">
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -36,7 +36,6 @@
                 <a href="#nosotros">Nosotros</a>
                 <a href="#pilares">Hábitos saludables</a>
                 <a href="#plataforma">Cómo funciona</a>
-                <a href="#racha">Mi racha</a>
                 <a href="#unete" class="nav-button" id="navAuth" data-auth-open>Únete a Synergia <span>↗</span></a>
             </div>
         </nav>
@@ -332,49 +331,6 @@
             </div>
         </section>
 
-        <section class="streak-band"><div class="container"><div class="streak-preview" id="racha" aria-label="Vista de ejemplo del seguimiento de racha">
-                    <div class="streak-copy">
-                        <span class="section-tag">TU RACHA, TU MOTIVACIÓN</span>
-                        <h3>¡Haz que cada día<br><span>cuente para tu racha!</span></h3>
-                        <p>Completa tus microhábitos, suma días consecutivos y observa cómo crecen tus puntos. Cada pequeño avance cuenta.</p>
-                    </div>
-                    <div class="streak-panel">
-                        <div class="streak-topline"><span>TU PANEL DE PROGRESO</span><span class="streak-status">● EJEMPLO</span></div>
-                        <div class="streak-stats">
-                            <div><strong>7</strong><span>DÍAS DE RACHA</span></div>
-                            <div><strong>120</strong><span>PUNTOS</span></div>
-                            <div><strong>3</strong><span>RETOS HOY</span></div>
-                        </div>
-                        <div class="streak-days" aria-label="Lunes a domingo: siete días activos">
-                            <div><b>L</b><span>✓</span></div><div><b>M</b><span>✓</span></div><div><b>M</b><span>✓</span></div><div><b>J</b><span>✓</span></div><div><b>V</b><span>✓</span></div><div><b>S</b><span>✓</span></div><div><b>D</b><span>✓</span></div>
-                        </div>
-                        <p class="streak-note">Cada pequeño hábito suma. ¡Sigue así!</p>
-                    </div>
-                </div></div></section>
-
-        <section class="food-planning-section section-padding" id="alimentacion">
-            <div class="container food-planning-grid">
-                <div class="food-planning-copy reveal">
-                    <span class="section-tag">ALIMENTACIÓN EQUILIBRADA</span>
-                    <h2>Come mejor<br><span>sin complicarte.</span></h2>
-                    <div class="food-chips">
-                        <div class="food-chip"><span>🗓</span><strong>Planifica</strong></div>
-                        <div class="food-chip"><span>⏰</span><strong>Recuerda</strong></div>
-                        <div class="food-chip"><span>🛒</span><strong>Compra</strong></div>
-                    </div>
-                    <p class="food-disclaimer">Información orientativa; no reemplaza a un nutricionista.</p>
-                </div>
-                <div class="plate-graphic reveal" role="img" aria-label="Plato equilibrado: mitad verduras y frutas, un cuarto proteínas y un cuarto cereales integrales">
-                    <div class="plate"><div class="plate-center">🍽</div></div>
-                    <ul class="plate-legend">
-                        <li><i class="dot dot-veg"></i><strong>50%</strong> Verduras y frutas</li>
-                        <li><i class="dot dot-pro"></i><strong>25%</strong> Proteínas</li>
-                        <li><i class="dot dot-gra"></i><strong>25%</strong> Cereales integrales</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
         <section class="allies-section section-padding" id="aliados">
             <div class="container allies-content reveal">
                 <span class="section-tag">CRECEMOS EN COMUNIDAD</span>
@@ -510,38 +466,7 @@
                 <p class="form-status" role="status" aria-live="polite"></p>
             </form>
 
-            <div class="auth-session" id="authSession" hidden>
-                <div class="profile-head">
-                    <div class="avatar" id="pAvatar" aria-hidden="true"></div>
-                    <div><strong id="pName"></strong><span id="pMail"></span><span id="pUni"></span></div>
-                </div>
-                <div class="profile-grid">
-                    <section class="p-card">
-                        <h3>Racha de uso</h3>
-                        <div class="streak-big"><b>5</b> días seguidos</div>
-                        <div class="week-dots" aria-label="5 de 7 días cumplidos"><i class="on">L</i><i class="on">M</i><i class="on">X</i><i class="on">J</i><i class="on">V</i><i>S</i><i>D</i></div>
-                    </section>
-                    <section class="p-card">
-                        <h3>Mis comidas</h3>
-                        <div class="meal-donut-wrap">
-                            <div class="meal-donut" role="img" aria-label="Distribución de comidas: desayuno 25%, almuerzo 35%, snack 15%, cena 25%"></div>
-                            <ul class="meal-legend">
-                                <li><i style="background:var(--turquoise)"></i>Desayuno 25%</li>
-                                <li><i style="background:var(--blue)"></i>Almuerzo 35%</li>
-                                <li><i style="background:var(--yellow)"></i>Snack 15%</li>
-                                <li><i style="background:var(--turquoise-light)"></i>Cena 25%</li>
-                            </ul>
-                        </div>
-                    </section>
-                    <section class="p-card p-wide">
-                        <h3>Mi día <span class="retos-count" id="retosCount"></span></h3>
-                        <ul class="day-timeline" id="dayTimeline"></ul>
-                    </section>
-                </div>
-                <p class="auth-demo">Datos de ejemplo.</p>
-                <button type="button" class="button button-secondary form-submit" id="logoutBtn">Cerrar sesión</button>
-            </div>
-            <p class="auth-demo">Versión demo: las cuentas se guardan solo en este navegador.</p>
+            <p class="auth-demo">Versión demo: las cuentas se guardan solo en este navegador. Al entrar verás tu perfil.</p>
         </div>
     </div>
     <button class="back-to-top" id="backToTop" type="button" aria-label="Volver arriba">↑</button>
