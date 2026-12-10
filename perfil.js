@@ -166,10 +166,115 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSchedule();
     renderRetos();
 
-    // Cronograma de comidas: resaltar el día de hoy (lunes a viernes)
-    if (hoyIdx < 5) {
-        document.querySelectorAll('.mc-head[data-d="' + hoyIdx + '"], .mc-cell[data-d="' + hoyIdx + '"]').forEach(el => el.classList.add("is-today"));
-    }
+    // Cronograma de comidas (sin emojis): cada celda permite elegir otra opción
+    const COMIDAS = [
+        { id: "desayuno", nombre: "Desayuno", hora: "7:15 a. m.", opc: ["Pan con huevo y quinua", "Avena con plátano", "Pan con palta y queso", "Tamal y jugo de papaya", "Pan con tortilla de verduras", "Quinua con leche y pan", "Pan con pollo deshilachado", "Yogur con granola y fruta"] },
+        { id: "media-manana", nombre: "Media mañana", hora: "10:30 a. m.", opc: ["Mandarina", "Plátano", "Yogur con fruta", "Manzana y maní", "Papaya picada", "Frutos secos", "Pan con queso fresco", "Galletas integrales y fruta"] },
+        { id: "almuerzo", nombre: "Almuerzo", hora: "1:00 p. m.", opc: ["Lentejas con arroz y ensalada", "Tallarines verdes con pollo", "Estofado de pollo con arroz", "Sudado de pescado con arroz", "Ceviche con camote y choclo", "Menestrón", "Arroz con pollo y ensalada", "Frejoles con arroz y ensalada", "Sopa de quinua y ensalada", "Tallarín saltado de verduras"] },
+        { id: "media-tarde", nombre: "Media tarde", hora: "4:30 p. m.", opc: ["Frutos secos y fruta", "Pan con queso fresco", "Camote al horno", "Yogur natural", "Choclo con queso", "Fruta de temporada", "Huevo sancochado", "Mazamorra de fruta"] },
+        { id: "cena", nombre: "Cena", hora: "8:00 p. m.", opc: ["Sopa de verduras", "Tortilla de verduras con ensalada", "Quinua graneada con huevo", "Pollo al horno con ensalada", "Ensalada de pollo y papa", "Crema de zapallo", "Pescado al horno con verduras", "Caldo ligero con verduras"] }
+    ];
+    const DIAS_L = ["lunes", "martes", "miércoles", "jueves", "viernes"];
+    const OTRA = "__otra";
+    const comidasKey = "synergia_comidas_" + mail;
+    let elegidas = read(comidasKey) || {};
+    const chart = $("mealChart");
+
+    const makeCell = (c, r, d) => {
+        const key = r + "-" + d;
+        const cell = document.createElement("div");
+        cell.className = "mc-cell";
+        cell.dataset.d = d;
+        if (d === hoyIdx) cell.classList.add("is-today");
+
+        const draw = () => {
+            cell.innerHTML = "";
+            const actual = elegidas[key] || c.opc[d];
+            const text = document.createElement("span");
+            text.className = "mc-text";
+            text.textContent = actual;
+            const sel = document.createElement("select");
+            sel.className = "mc-select";
+            sel.setAttribute("aria-label", c.nombre + " del " + DIAS_L[d] + ": " + actual);
+            (c.opc.includes(actual) ? c.opc : c.opc.concat(actual)).forEach(o => {
+                const op = document.createElement("option");
+                op.value = o;
+                op.textContent = o;
+                op.selected = o === actual;
+                sel.appendChild(op);
+            });
+            const otra = document.createElement("option");
+            otra.value = OTRA;
+            otra.textContent = "Escribir otra opción…";
+            sel.appendChild(otra);
+            sel.addEventListener("change", () => {
+                if (sel.value === OTRA) { escribir(); return; }
+                elegidas[key] = sel.value;
+                write(comidasKey, elegidas);
+                draw();
+            });
+            cell.append(text, sel);
+        };
+
+        const escribir = () => {
+            cell.innerHTML = "";
+            const input = document.createElement("input");
+            input.type = "text";
+            input.maxLength = 40;
+            input.placeholder = "Tu opción";
+            input.className = "mc-input";
+            input.setAttribute("aria-label", c.nombre + " del " + DIAS_L[d] + ": escribe tu opción");
+            let listo = false;
+            const fin = guardar => {
+                if (listo) return;
+                listo = true;
+                const v = input.value.trim();
+                if (guardar && v) { elegidas[key] = v; write(comidasKey, elegidas); }
+                draw();
+            };
+            input.addEventListener("keydown", e => {
+                if (e.key === "Enter") { e.preventDefault(); fin(true); }
+                if (e.key === "Escape") fin(false);
+            });
+            input.addEventListener("blur", () => fin(true));
+            cell.appendChild(input);
+            input.focus();
+        };
+
+        draw();
+        return cell;
+    };
+
+    const buildChart = () => {
+        chart.innerHTML = "";
+        const corner = document.createElement("div");
+        corner.className = "mc-corner";
+        chart.appendChild(corner);
+        DIAS.slice(0, 5).forEach((name, d) => {
+            const head = document.createElement("div");
+            head.className = "mc-head" + (d === hoyIdx ? " is-today" : "");
+            head.textContent = name;
+            chart.appendChild(head);
+        });
+        COMIDAS.forEach((c, r) => {
+            const row = document.createElement("div");
+            row.className = "mc-row mc-" + c.id;
+            const name = document.createElement("strong");
+            name.textContent = c.nombre;
+            const time = document.createElement("small");
+            time.textContent = c.hora;
+            row.append(name, time);
+            chart.appendChild(row);
+            for (let d = 0; d < 5; d++) chart.appendChild(makeCell(c, r, d));
+        });
+    };
+
+    $("mealReset").addEventListener("click", () => {
+        elegidas = {};
+        write(comidasKey, elegidas);
+        buildChart();
+    });
+    buildChart();
 
     // Banner de 30 días: avance según tu racha real
     $("metaTxt").textContent = "Llevas " + Math.min(racha, 30) + " de 30 días";
