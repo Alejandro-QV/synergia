@@ -1638,3 +1638,70 @@ body { background: var(--white); }
     .streak-band .container { width: calc(100% - 30px); }
     .streak-preview { min-height: 0; }
 }
+
+/* ===== MEJORAS DE INTERFAZ Y EXPERIENCIA (sin cambiar paleta ni tipografía) ===== */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { max-width: 100%; height: auto; }
+::selection { background: var(--turquoise-light); color: var(--night); }
+
+/* Accesibilidad: foco visible y salto al contenido */
+:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
+.skip-link { position: fixed; top: -60px; left: 16px; z-index: 3000; padding: 12px 18px; background: var(--blue); color: var(--white); border-radius: 0 0 10px 10px; font-weight: 700; transition: top .25s; }
+.skip-link:focus { top: 0; }
+
+/* Barra de progreso de lectura */
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 2000; height: 3px; width: 100%; background: linear-gradient(90deg, var(--turquoise), var(--yellow)); transform: scaleX(0); transform-origin: left; transition: transform .1s linear; pointer-events: none; }
+
+/* Header con sombra al desplazarse y enlace activo */
+.header { transition: box-shadow .3s ease, background .3s ease; }
+.header.scrolled { box-shadow: 0 10px 30px rgba(11, 42, 102, .09); background: rgba(255, 255, 255, .99); }
+.nav-links > a:not(.nav-button) { position: relative; }
+.nav-links > a:not(.nav-button)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--turquoise); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.nav-links > a:not(.nav-button):hover::after, .nav-links > a.active::after { transform: scaleX(1); }
+.nav-links > a.active { color: var(--blue); }
+
+/* Botones y tarjetas más vivos */
+.button { transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(11, 42, 102, .16); }
+.button:active { transform: translateY(0); box-shadow: none; }
+.pillar-card, .platform-card, .benefit-item, .evidence-card, .step-item, .meal-preview { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.evidence-card:hover, .benefit-item:hover, .platform-card:hover, .pillar-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(11, 42, 102, .11); border-color: var(--turquoise-light); }
+.community-photo img, .visual-illustration { transition: transform .5s ease; }
+.community-photo:hover img { transform: scale(1.04); }
+.community-photo { overflow: hidden; }
+
+/* Preguntas frecuentes */
+.faq-list summary { cursor: pointer; transition: color .25s ease; }
+.faq-list summary:hover { color: var(--blue); }
+.faq-list details[open] { background: linear-gradient(90deg, rgba(227, 240, 251, .55), transparent); }
+.faq-list details { transition: background .3s ease; }
+
+/* Texto diminuto más legible */
+.evidence-card span, .evidence-note, .meal-row small, .meal-preview-foot, .food-planning-copy .food-disclaimer { font-size: 12.5px; line-height: 1.6; }
+.meal-time, .meal-week, .meal-preview-head { font-size: 12px; }
+.evidence-card p, .food-feature-list li, .faq-grid .section-heading p { font-size: 14.5px; }
+
+/* Entrada escalonada de elementos en cuadrículas */
+.pillars-grid > :nth-child(2), .benefits-grid > :nth-child(2), .evidence-grid > :nth-child(2), .steps-list > :nth-child(2) { transition-delay: .08s; }
+.pillars-grid > :nth-child(3), .benefits-grid > :nth-child(3), .evidence-grid > :nth-child(3), .steps-list > :nth-child(3) { transition-delay: .16s; }
+.evidence-grid > :nth-child(4), .benefits-grid > :nth-child(4), .steps-list > :nth-child(4) { transition-delay: .24s; }
+
+/* Botón volver arriba */
+.back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 900; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--blue); color: var(--white); font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 28px rgba(11, 42, 102, .25); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s, transform .3s, visibility .3s, background .25s; }
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--night); }
+
+/* Móvil: áreas táctiles más cómodas */
+@media (max-width: 900px) {
+    .nav-links.open > a { min-height: 48px; display: flex; align-items: center; }
+    .back-to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
+@media (hover: none) {
+    .evidence-card:hover, .benefit-item:hover, .platform-card:hover, .pillar-card:hover, .button:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-progress, .back-to-top, .header, .button { transition: none; }
+    .reveal { opacity: 1; transform: none; }
+}
