@@ -12,7 +12,7 @@
     <meta property="og:title" content="Synergia | Hábitos saludables">
     <meta property="og:description" content="Activa tu modo bienestar. Tu ritmo, tu equilibrio. Bienestar universitario.">
     <link rel="stylesheet" href="styles.css?v=synergia-perfil-2">
-    <script src="script.js?v=perfil-2" defer></script>
+    <script src="script.js?v=perfil-3" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -372,6 +372,21 @@
                             <small class="field-error" aria-live="polite"></small>
                         </div>
                         <div class="form-field">
+                            <label for="regCiclo">Ciclo académico</label>
+                            <select id="regCiclo" name="ciclo" required><option value="">Selecciona tu ciclo</option><option>1.° ciclo</option><option>2.° ciclo</option><option>3.° ciclo</option><option>4.° ciclo</option><option>5.° ciclo</option><option>6.° ciclo</option><option>7.° ciclo</option><option>8.° ciclo</option><option>9.° ciclo</option><option>10.° ciclo</option><option>Otro</option></select>
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="regClave">Contraseña (mínimo 8 caracteres)</label>
+                            <input type="password" id="regClave" name="clave" autocomplete="new-password" required minlength="8">
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="regClave2">Repite la contraseña</label>
+                            <input type="password" id="regClave2" name="clave2" autocomplete="new-password" required>
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="form-field">
                             <label for="regInteres">¿Qué hábito quieres trabajar?</label>
                             <select id="regInteres" name="interes" required>
                                 <option value="">Selecciona una opción</option>
@@ -413,7 +428,9 @@
             <div class="footer-column">
                 <h4>Explora</h4>
                 <a href="#nosotros">Nosotros</a>
-                <a href="#pilares">Nuestros pilares</a>\n                <a href="#evidencia">Por qué existimos</a>\n                <a href="#preguntas">Preguntas frecuentes</a>
+                <a href="#pilares">Nuestros pilares</a>
+                <a href="#evidencia">Por qué existimos</a>
+                <a href="#preguntas">Preguntas frecuentes</a>
                 <a href="#plataforma">Cómo funciona</a>
             </div>
 
@@ -428,7 +445,8 @@
                 <h4>Synergia</h4>
                 <span>ONG · Hábitos saludables</span>
                 <span>Bienestar universitario</span>
-                <a href="#aliados">Aliados</a>\n                <a href="#unete">Participa</a>
+                <a href="#aliados">Aliados</a>
+                <a href="#unete">Participa</a>
             </div>
         </div>
 
@@ -460,8 +478,11 @@
                 <div class="form-field"><label for="sigNombre">Nombre completo</label><input type="text" id="sigNombre" name="nombre" autocomplete="name" required><small class="field-error" aria-live="polite"></small></div>
                 <div class="form-field"><label for="sigCorreo">Correo electrónico</label><input type="email" id="sigCorreo" name="correo" autocomplete="email" required><small class="field-error" aria-live="polite"></small></div>
                 <div class="form-field"><label for="sigUni">Universidad</label><input type="text" id="sigUni" name="universidad" autocomplete="organization" required><small class="field-error" aria-live="polite"></small></div>
+                <div class="form-field"><label for="sigCiclo">Ciclo académico</label><select id="sigCiclo" name="ciclo" required><option value="">Selecciona tu ciclo</option><option>1.° ciclo</option><option>2.° ciclo</option><option>3.° ciclo</option><option>4.° ciclo</option><option>5.° ciclo</option><option>6.° ciclo</option><option>7.° ciclo</option><option>8.° ciclo</option><option>9.° ciclo</option><option>10.° ciclo</option><option>Otro</option></select><small class="field-error" aria-live="polite"></small></div>
                 <div class="form-field"><label for="sigClave">Contraseña (mínimo 8 caracteres)</label><input type="password" id="sigClave" name="clave" autocomplete="new-password" required minlength="8"><small class="field-error" aria-live="polite"></small></div>
                 <div class="form-field"><label for="sigClave2">Repite la contraseña</label><input type="password" id="sigClave2" name="clave2" autocomplete="new-password" required><small class="field-error" aria-live="polite"></small></div>
+                <div class="form-check"><input type="checkbox" id="sigAcepto" name="acepto" required><label for="sigAcepto">Acepto que Synergia use mis datos solo para contactarme sobre sus actividades.</label></div>
+                <small class="field-error check-error" aria-live="polite"></small>
                 <button type="submit" class="button button-primary form-submit">Crear mi cuenta <span>→</span></button>
                 <p class="form-status" role="status" aria-live="polite"></p>
             </form>
