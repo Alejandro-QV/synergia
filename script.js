@@ -248,10 +248,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     try { localStorage.setItem("synergia_registros", JSON.stringify(saved)); } catch (e) { /* almacenamiento no disponible */ }
                 }
 
+                try { localStorage.setItem("synergia_sesion", JSON.stringify({ nombre: record.nombre, correo: record.correo, universidad: record.universidad })); } catch (e) { /* sin acceso */ }
                 joinForm.reset();
                 fields.forEach(input => setError(input, ""));
+                setTimeout(() => { window.location.href = "perfil.html"; }, 900);
                 status.className = "form-status ok";
-                status.textContent = "¡Listo, " + record.nombre.split(" ")[0] + "! Ya eres parte de Synergia.";
+                status.textContent = "¡Listo, " + record.nombre.split(" ")[0] + "! Abriendo tu perfil...";
             } catch (error) {
                 status.className = "form-status error";
                 status.textContent = "No pudimos enviar tu registro. Inténtalo de nuevo en unos minutos.";
@@ -271,28 +273,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const navAuth = document.getElementById("navAuth");
         const tabs = [...authModal.querySelectorAll(".auth-tab")];
         const forms = [...authModal.querySelectorAll(".auth-form")];
-        const sessionBox = document.getElementById("authSession");
-        const card = authModal.querySelector(".auth-card");
-        const title = document.getElementById("authTitle");
-        const DEMO = { nombre: "Valeria Fernandez Vargas", correo: "valeriafv@gmail.com", universidad: "Universidad Tecnológica del Perú" };
-        const DAY = [
-            ["6:45", "Estiramientos 10 min", "reto", true],
-            ["7:15", "Desayuno", "comida"],
-            ["8:00 – 12:30", "Clases", "clase"],
-            ["12:40", "Caminata 15 min", "reto", true],
-            ["13:00", "Almuerzo", "comida"],
-            ["14:00 – 18:00", "Trabajo", "trabajo"],
-            ["16:30", "Snack en tu pausa", "comida"],
-            ["18:30", "Caminata activa 20 min", "reto", false],
-            ["20:00", "Cena", "comida"],
-            ["21:00", "Sentadillas 3 × 10", "reto", false]
-        ];
-        const tabList = authModal.querySelector(".auth-tabs");
         const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const DEMO = { nombre: "Valeria Fernandez Vargas", correo: "valeriafv@gmail.com", universidad: "Universidad Tecnológica del Perú", demo: true };
         let lastFocus = null;
 
         const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } };
         const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } };
+        const goProfile = () => { window.location.href = "perfil.html"; };
 
         const toHex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, "0")).join("");
         const hash = async (password, salt) => {
@@ -309,71 +296,17 @@ document.addEventListener("DOMContentLoaded", () => {
             forms.forEach(form => { form.hidden = form.dataset.panel !== name; });
         };
 
-        const renderProfile = user => {
-            const initials = user.nombre.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-            document.getElementById("pAvatar").textContent = initials;
-            document.getElementById("pName").textContent = user.nombre;
-            document.getElementById("pMail").textContent = user.correo;
-            document.getElementById("pUni").textContent = user.universidad || "";
-            const saved = read("synergia_retos") || {};
-            const list = document.getElementById("dayTimeline");
-            list.innerHTML = "";
-            let total = 0, done = 0;
-            DAY.forEach((item, index) => {
-                const li = document.createElement("li");
-                li.className = "tl-" + item[2];
-                const time = document.createElement("span");
-                time.className = "tl-time";
-                time.textContent = item[0];
-                li.appendChild(time);
-                if (item[2] === "reto") {
-                    const id = "reto" + index;
-                    const checked = id in saved ? saved[id] : item[3];
-                    total++;
-                    if (checked) done++;
-                    const label = document.createElement("label");
-                    const box = document.createElement("input");
-                    box.type = "checkbox";
-                    box.checked = checked;
-                    box.addEventListener("change", () => {
-                        const now = read("synergia_retos") || {};
-                        now[id] = box.checked;
-                        write("synergia_retos", now);
-                        renderProfile(user);
-                    });
-                    label.appendChild(box);
-                    label.appendChild(document.createTextNode(" " + item[1]));
-                    li.appendChild(label);
-                } else {
-                    const text = document.createElement("span");
-                    text.textContent = item[1];
-                    li.appendChild(text);
-                }
-                list.appendChild(li);
-            });
-            document.getElementById("retosCount").textContent = "Retos: " + done + "/" + total;
-        };
-
-        const refreshSession = () => {
-            const user = read("synergia_sesion");
-            const first = user ? user.nombre.split(" ")[0] : "";
-            if (navAuth) navAuth.firstChild.textContent = user ? "Hola, " + first + " " : "Únete a Synergia ";
-            tabList.hidden = Boolean(user);
-            sessionBox.hidden = !user;
-            forms.forEach(form => { form.hidden = Boolean(user) || form.dataset.panel !== (tabs.find(t => t.classList.contains("active")) || tabs[0]).dataset.tab; });
-            card.classList.toggle("wide", Boolean(user));
-            title.textContent = user ? "Mi perfil" : title.dataset.default;
-            if (user) renderProfile(user);
-        };
+        const user = read("synergia_sesion");
+        if (user && navAuth) {
+            navAuth.firstChild.textContent = "Mi perfil · " + user.nombre.split(" ")[0] + " ";
+        }
 
         const openModal = () => {
             lastFocus = document.activeElement;
             authModal.hidden = false;
             document.body.classList.add("modal-open");
-            refreshSession();
-            const target = authModal.querySelector("input:not([type=hidden]):not([hidden]), #logoutBtn");
-            const firstVisible = forms.find(f => !f.hidden);
-            (firstVisible ? firstVisible.querySelector("input") : target).focus();
+            const visible = forms.find(f => !f.hidden);
+            if (visible) visible.querySelector("input").focus();
         };
 
         const closeModal = () => {
@@ -384,7 +317,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.querySelectorAll('a[href="#unete"]').forEach(link => {
             if (link.closest(".footer")) return;
-            link.addEventListener("click", event => { event.preventDefault(); openModal(); });
+            link.addEventListener("click", event => {
+                event.preventDefault();
+                if (read("synergia_sesion")) goProfile(); else openModal();
+            });
         });
 
         authModal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
@@ -431,12 +367,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (cuentas.some(c => c.correo === correo)) { say(form, "Ese correo ya tiene una cuenta. Inicia sesión.", "error"); return; }
             try {
                 const salt = crypto.getRandomValues(new Uint8Array(8)).join("");
-                const user = { nombre: form.elements.nombre.value.trim(), correo, universidad: form.elements.universidad.value.trim(), salt, clave: await hash(form.elements.clave.value, salt), fecha: new Date().toISOString() };
-                cuentas.push(user);
+                const nueva = { nombre: form.elements.nombre.value.trim(), correo, universidad: form.elements.universidad.value.trim(), salt, clave: await hash(form.elements.clave.value, salt), fecha: new Date().toISOString() };
+                cuentas.push(nueva);
                 if (!write("synergia_cuentas", cuentas)) throw new Error("storage");
-                write("synergia_sesion", { nombre: user.nombre, correo, universidad: user.universidad || "" });
-                form.reset();
-                refreshSession();
+                write("synergia_sesion", { nombre: nueva.nombre, correo, universidad: nueva.universidad });
+                say(form, "¡Cuenta creada! Abriendo tu perfil...", "ok");
+                goProfile();
             } catch (e) {
                 say(form, "No se pudo crear la cuenta. Abre el sitio con https y vuelve a intentarlo.", "error");
             }
@@ -448,15 +384,14 @@ document.addEventListener("DOMContentLoaded", () => {
             say(form, "");
             if (!check(form)) return;
             const correo = form.elements.correo.value.trim().toLowerCase();
-            const user = (read("synergia_cuentas") || []).find(c => c.correo === correo);
+            const cuenta = (read("synergia_cuentas") || []).find(c => c.correo === correo);
             try {
-                if (!user || (await hash(form.elements.clave.value, user.salt)) !== user.clave) {
+                if (!cuenta || (await hash(form.elements.clave.value, cuenta.salt)) !== cuenta.clave) {
                     say(form, "Correo o contraseña incorrectos.", "error");
                     return;
                 }
-                write("synergia_sesion", { nombre: user.nombre, correo, universidad: user.universidad || "" });
-                form.reset();
-                refreshSession();
+                write("synergia_sesion", { nombre: cuenta.nombre, correo, universidad: cuenta.universidad || "" });
+                goProfile();
             } catch (e) {
                 say(form, "No se pudo iniciar sesión. Abre el sitio con https.", "error");
             }
@@ -464,16 +399,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.getElementById("demoBtn").addEventListener("click", () => {
             write("synergia_sesion", DEMO);
-            refreshSession();
+            goProfile();
         });
-
-        document.getElementById("logoutBtn").addEventListener("click", () => {
-            try { localStorage.removeItem("synergia_sesion"); } catch (e) { /* sin acceso */ }
-            showTab("login");
-            refreshSession();
-        });
-
-        refreshSession();
     }
 
 });
