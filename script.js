@@ -272,7 +272,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const tabs = [...authModal.querySelectorAll(".auth-tab")];
         const forms = [...authModal.querySelectorAll(".auth-form")];
         const sessionBox = document.getElementById("authSession");
-        const welcome = document.getElementById("authWelcome");
+        const card = authModal.querySelector(".auth-card");
+        const title = document.getElementById("authTitle");
+        const DEMO = { nombre: "Valeria Fernandez Vargas", correo: "valeriafv@gmail.com", universidad: "Universidad Tecnológica del Perú" };
+        const DAY = [
+            ["6:45", "Estiramientos 10 min", "reto", true],
+            ["7:15", "Desayuno", "comida"],
+            ["8:00 – 12:30", "Clases", "clase"],
+            ["12:40", "Caminata 15 min", "reto", true],
+            ["13:00", "Almuerzo", "comida"],
+            ["14:00 – 18:00", "Trabajo", "trabajo"],
+            ["16:30", "Snack en tu pausa", "comida"],
+            ["18:30", "Caminata activa 20 min", "reto", false],
+            ["20:00", "Cena", "comida"],
+            ["21:00", "Sentadillas 3 × 10", "reto", false]
+        ];
         const tabList = authModal.querySelector(".auth-tabs");
         const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         let lastFocus = null;
@@ -295,6 +309,51 @@ document.addEventListener("DOMContentLoaded", () => {
             forms.forEach(form => { form.hidden = form.dataset.panel !== name; });
         };
 
+        const renderProfile = user => {
+            const initials = user.nombre.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+            document.getElementById("pAvatar").textContent = initials;
+            document.getElementById("pName").textContent = user.nombre;
+            document.getElementById("pMail").textContent = user.correo;
+            document.getElementById("pUni").textContent = user.universidad || "";
+            const saved = read("synergia_retos") || {};
+            const list = document.getElementById("dayTimeline");
+            list.innerHTML = "";
+            let total = 0, done = 0;
+            DAY.forEach((item, index) => {
+                const li = document.createElement("li");
+                li.className = "tl-" + item[2];
+                const time = document.createElement("span");
+                time.className = "tl-time";
+                time.textContent = item[0];
+                li.appendChild(time);
+                if (item[2] === "reto") {
+                    const id = "reto" + index;
+                    const checked = id in saved ? saved[id] : item[3];
+                    total++;
+                    if (checked) done++;
+                    const label = document.createElement("label");
+                    const box = document.createElement("input");
+                    box.type = "checkbox";
+                    box.checked = checked;
+                    box.addEventListener("change", () => {
+                        const now = read("synergia_retos") || {};
+                        now[id] = box.checked;
+                        write("synergia_retos", now);
+                        renderProfile(user);
+                    });
+                    label.appendChild(box);
+                    label.appendChild(document.createTextNode(" " + item[1]));
+                    li.appendChild(label);
+                } else {
+                    const text = document.createElement("span");
+                    text.textContent = item[1];
+                    li.appendChild(text);
+                }
+                list.appendChild(li);
+            });
+            document.getElementById("retosCount").textContent = "Retos: " + done + "/" + total;
+        };
+
         const refreshSession = () => {
             const user = read("synergia_sesion");
             const first = user ? user.nombre.split(" ")[0] : "";
@@ -302,7 +361,9 @@ document.addEventListener("DOMContentLoaded", () => {
             tabList.hidden = Boolean(user);
             sessionBox.hidden = !user;
             forms.forEach(form => { form.hidden = Boolean(user) || form.dataset.panel !== (tabs.find(t => t.classList.contains("active")) || tabs[0]).dataset.tab; });
-            if (user) welcome.textContent = "¡Hola, " + first + "! Ya eres parte de Synergia.";
+            card.classList.toggle("wide", Boolean(user));
+            title.textContent = user ? "Mi perfil" : title.dataset.default;
+            if (user) renderProfile(user);
         };
 
         const openModal = () => {
@@ -370,10 +431,10 @@ document.addEventListener("DOMContentLoaded", () => {
             if (cuentas.some(c => c.correo === correo)) { say(form, "Ese correo ya tiene una cuenta. Inicia sesión.", "error"); return; }
             try {
                 const salt = crypto.getRandomValues(new Uint8Array(8)).join("");
-                const user = { nombre: form.elements.nombre.value.trim(), correo, salt, clave: await hash(form.elements.clave.value, salt), fecha: new Date().toISOString() };
+                const user = { nombre: form.elements.nombre.value.trim(), correo, universidad: form.elements.universidad.value.trim(), salt, clave: await hash(form.elements.clave.value, salt), fecha: new Date().toISOString() };
                 cuentas.push(user);
                 if (!write("synergia_cuentas", cuentas)) throw new Error("storage");
-                write("synergia_sesion", { nombre: user.nombre, correo });
+                write("synergia_sesion", { nombre: user.nombre, correo, universidad: user.universidad || "" });
                 form.reset();
                 refreshSession();
             } catch (e) {
@@ -393,12 +454,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     say(form, "Correo o contraseña incorrectos.", "error");
                     return;
                 }
-                write("synergia_sesion", { nombre: user.nombre, correo });
+                write("synergia_sesion", { nombre: user.nombre, correo, universidad: user.universidad || "" });
                 form.reset();
                 refreshSession();
             } catch (e) {
                 say(form, "No se pudo iniciar sesión. Abre el sitio con https.", "error");
             }
+        });
+
+        document.getElementById("demoBtn").addEventListener("click", () => {
+            write("synergia_sesion", DEMO);
+            refreshSession();
         });
 
         document.getElementById("logoutBtn").addEventListener("click", () => {
