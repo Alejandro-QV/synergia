@@ -4,12 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* sin acceso */ } };
     const $ = id => document.getElementById(id);
 
-    const user = read("synergia_sesion");
+    let user = null;
+    try { user = JSON.parse(sessionStorage.getItem("synergia_sesion") || "null"); } catch (e) { /* sin acceso */ }
     if (!user || !user.correo) { window.location.replace("index.html"); return; }
 
     $("currentYear").textContent = new Date().getFullYear();
     $("logoutBtn").addEventListener("click", () => {
-        try { localStorage.removeItem("synergia_sesion"); } catch (e) { /* sin acceso */ }
+        try { sessionStorage.removeItem("synergia_sesion"); } catch (e) { /* sin acceso */ }
         window.location.href = "index.html";
     });
 
