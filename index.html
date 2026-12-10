@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4ea2'/%3E%3Cpath d='M42 17C35 7 18 12 18 24c0 8 8 11 17 15 9 4 11 10 5 17-7 8-23 4-28-4' fill='none' stroke='%234abcc3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='10' r='5' fill='%23fcbf0a'/%3E%3C/svg%3E">
     <meta property="og:title" content="Synergia | Hábitos saludables">
     <meta property="og:description" content="Activa tu modo bienestar. Tu ritmo, tu equilibrio. Bienestar universitario.">
-    <link rel="stylesheet" href="styles.css?v=synergia-ui-polish-1">
+    <link rel="stylesheet" href="styles.css?v=synergia-registro-1">
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -514,9 +514,45 @@
                     Cada pequeño hábito es una oportunidad para sentirte
                     mejor, crecer y construir una rutina más equilibrada.
                 </p>
-                <a href="#inicio" class="button button-primary">
-                    Volver al inicio <span>↑</span>
-                </a>
+                <form class="join-form" id="joinForm" data-endpoint="" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="regNombre">Nombre completo</label>
+                            <input type="text" id="regNombre" name="nombre" autocomplete="name" required minlength="3" placeholder="Ej. Ana Torres">
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="regCorreo">Correo electrónico</label>
+                            <input type="email" id="regCorreo" name="correo" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="regUniversidad">Universidad o institución</label>
+                            <input type="text" id="regUniversidad" name="universidad" autocomplete="organization" required placeholder="Ej. Universidad Peruana del Norte">
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="regInteres">¿Qué hábito quieres trabajar?</label>
+                            <select id="regInteres" name="interes" required>
+                                <option value="">Selecciona una opción</option>
+                                <option>Movimiento</option>
+                                <option>Alimentación</option>
+                                <option>Descanso</option>
+                                <option>Los tres pilares</option>
+                            </select>
+                            <small class="field-error" aria-live="polite"></small>
+                        </div>
+                    </div>
+                    <input type="text" name="sitio_web" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="form-check">
+                        <input type="checkbox" id="regAcepto" name="acepto" required>
+                        <label for="regAcepto">Acepto que Synergia use mis datos solo para contactarme sobre sus actividades.</label>
+                    </div>
+                    <small class="field-error check-error" aria-live="polite"></small>
+                    <button type="submit" class="button button-primary form-submit">Registrarme <span>→</span></button>
+                    <p class="form-status" id="joinStatus" role="status" aria-live="polite"></p>
+                </form>
+                <a href="#inicio" class="text-link join-back">Volver al inicio ↑</a>
                 <span class="join-decoration join-decoration-one">✳</span>
                 <span class="join-decoration join-decoration-two">+</span>
             </div>
