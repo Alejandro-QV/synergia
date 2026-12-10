@@ -1509,4 +1509,55 @@ button {
     }
 }
 
+/* AJUSTE VISUAL: REFERENCIA DE PLATAFORMA SYNERGIA */
+:root {
+    --font: 'LT Wave', sans-serif;
+    --heading: 'LT Wave', sans-serif;
+}
+body { background: var(--white); }
+.hero {
+    background: var(--sky);
+    min-height: 610px;
+}
+.hero h1 { color: var(--night); }
+.hero h1 span { color: var(--blue); }
+.hero-description { max-width: 520px; }
+.eyebrow {
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(74,188,195,.24);
+}
+.button-primary { background: var(--blue); }
+.button-primary:hover { background: var(--night); }
+.intro-section { background: var(--white); }
+.pillars-section { background: var(--sky); }
+.pillar-card, .platform-card, .benefit-item, .evidence-card {
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(11,42,102,.045);
+}
+.movement-card { background: var(--white); }
+.nutrition-card { background: var(--white); }
+.rest-card { background: var(--white); }
+.platform-section { background: var(--white); }
+.platform-card { background: var(--sky); }
+.evidence-section { background: var(--cream); }
+.evidence-card { border-color: rgba(24,65,148,.10); }
+.food-planning-section { background: var(--white); }
+.meal-preview { background: var(--sky); }
+.allies-section { background: var(--cream); }
+.faq-section { background: var(--white); }
+.join-section { background: var(--cream); }
+.footer { background: var(--night); }
+.footer-logo .brand-logo {
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+@media (max-width: 680px) {
+    .hero { min-height: auto; }
+    .hero-content { padding-top: 52px; }
+    .hero h1 { font-size: clamp(40px, 11vw, 55px); }
+    .hero-description { max-width: 100%; }
+    .section-padding { padding-top: 76px; padding-bottom: 76px; }
+}
 
