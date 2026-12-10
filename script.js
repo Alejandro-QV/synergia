@@ -261,4 +261,153 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
+    // Ventana de acceso (demo sin servidor: datos solo en este navegador)
+
+    const authModal = document.getElementById("authModal");
+
+    if (authModal) {
+
+        const navAuth = document.getElementById("navAuth");
+        const tabs = [...authModal.querySelectorAll(".auth-tab")];
+        const forms = [...authModal.querySelectorAll(".auth-form")];
+        const sessionBox = document.getElementById("authSession");
+        const welcome = document.getElementById("authWelcome");
+        const tabList = authModal.querySelector(".auth-tabs");
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        let lastFocus = null;
+
+        const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } };
+        const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } };
+
+        const toHex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, "0")).join("");
+        const hash = async (password, salt) => {
+            if (!window.crypto || !crypto.subtle) throw new Error("crypto");
+            return toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + password)));
+        };
+
+        const showTab = name => {
+            tabs.forEach(tab => {
+                const on = tab.dataset.tab === name;
+                tab.classList.toggle("active", on);
+                tab.setAttribute("aria-selected", on);
+            });
+            forms.forEach(form => { form.hidden = form.dataset.panel !== name; });
+        };
+
+        const refreshSession = () => {
+            const user = read("synergia_sesion");
+            const first = user ? user.nombre.split(" ")[0] : "";
+            if (navAuth) navAuth.firstChild.textContent = user ? "Hola, " + first + " " : "Únete a Synergia ";
+            tabList.hidden = Boolean(user);
+            sessionBox.hidden = !user;
+            forms.forEach(form => { form.hidden = Boolean(user) || form.dataset.panel !== (tabs.find(t => t.classList.contains("active")) || tabs[0]).dataset.tab; });
+            if (user) welcome.textContent = "¡Hola, " + first + "! Ya eres parte de Synergia.";
+        };
+
+        const openModal = () => {
+            lastFocus = document.activeElement;
+            authModal.hidden = false;
+            document.body.classList.add("modal-open");
+            refreshSession();
+            const target = authModal.querySelector("input:not([type=hidden]):not([hidden]), #logoutBtn");
+            const firstVisible = forms.find(f => !f.hidden);
+            (firstVisible ? firstVisible.querySelector("input") : target).focus();
+        };
+
+        const closeModal = () => {
+            authModal.hidden = true;
+            document.body.classList.remove("modal-open");
+            if (lastFocus) lastFocus.focus();
+        };
+
+        document.querySelectorAll('a[href="#unete"]').forEach(link => {
+            if (link.closest(".footer")) return;
+            link.addEventListener("click", event => { event.preventDefault(); openModal(); });
+        });
+
+        authModal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !authModal.hidden) closeModal();
+        });
+        tabs.forEach(tab => tab.addEventListener("click", () => showTab(tab.dataset.tab)));
+
+        const fail = (input, message) => {
+            const box = input.closest(".form-field");
+            box.classList.toggle("invalid", Boolean(message));
+            box.querySelector(".field-error").textContent = message;
+            input.setAttribute("aria-invalid", message ? "true" : "false");
+            return !message;
+        };
+        const say = (form, text, type) => {
+            const p = form.querySelector(".form-status");
+            p.className = "form-status" + (type ? " " + type : "");
+            p.textContent = text;
+        };
+        const check = form => {
+            let ok = true;
+            form.querySelectorAll("input").forEach(input => {
+                const v = input.value.trim();
+                let msg = "";
+                if (!v) msg = "Este campo es obligatorio.";
+                else if (input.name === "nombre" && v.length < 3) msg = "Escribe tu nombre completo.";
+                else if (input.name === "correo" && !emailRe.test(v)) msg = "Ingresa un correo válido.";
+                else if (form.id === "signupForm" && input.name === "clave" && input.value.length < 8) msg = "Usa al menos 8 caracteres.";
+                else if (input.name === "clave2" && input.value !== form.elements.clave.value) msg = "Las contraseñas no coinciden.";
+                ok = fail(input, msg) && ok;
+            });
+            if (!ok) { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); }
+            return ok;
+        };
+
+        document.getElementById("signupForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.target;
+            say(form, "");
+            if (!check(form)) return;
+            const correo = form.elements.correo.value.trim().toLowerCase();
+            const cuentas = read("synergia_cuentas") || [];
+            if (cuentas.some(c => c.correo === correo)) { say(form, "Ese correo ya tiene una cuenta. Inicia sesión.", "error"); return; }
+            try {
+                const salt = crypto.getRandomValues(new Uint8Array(8)).join("");
+                const user = { nombre: form.elements.nombre.value.trim(), correo, salt, clave: await hash(form.elements.clave.value, salt), fecha: new Date().toISOString() };
+                cuentas.push(user);
+                if (!write("synergia_cuentas", cuentas)) throw new Error("storage");
+                write("synergia_sesion", { nombre: user.nombre, correo });
+                form.reset();
+                refreshSession();
+            } catch (e) {
+                say(form, "No se pudo crear la cuenta. Abre el sitio con https y vuelve a intentarlo.", "error");
+            }
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.target;
+            say(form, "");
+            if (!check(form)) return;
+            const correo = form.elements.correo.value.trim().toLowerCase();
+            const user = (read("synergia_cuentas") || []).find(c => c.correo === correo);
+            try {
+                if (!user || (await hash(form.elements.clave.value, user.salt)) !== user.clave) {
+                    say(form, "Correo o contraseña incorrectos.", "error");
+                    return;
+                }
+                write("synergia_sesion", { nombre: user.nombre, correo });
+                form.reset();
+                refreshSession();
+            } catch (e) {
+                say(form, "No se pudo iniciar sesión. Abre el sitio con https.", "error");
+            }
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            try { localStorage.removeItem("synergia_sesion"); } catch (e) { /* sin acceso */ }
+            showTab("login");
+            refreshSession();
+        });
+
+        refreshSession();
+    }
+
 });
