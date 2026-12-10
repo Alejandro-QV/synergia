@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex">
     <title>Mi perfil | Synergia</title>
     <link rel="stylesheet" href="styles.css?v=synergia-perfil-2">
-    <link rel="stylesheet" href="perfil.css?v=2">
-    <script src="perfil.js" defer></script>
+    <link rel="stylesheet" href="perfil.css?v=3">
+    <script src="perfil.js?v=3" defer></script>
 </head>
 <body class="perfil-page">
     <header class="header">
@@ -45,46 +45,10 @@
             </figure>
 
             <div class="meal-scroll" tabindex="0" aria-label="Cronograma de comidas de lunes a viernes">
-                <div class="meal-chart">
-                        <div class="mc-corner"></div>
-                        <div class="mc-head" data-d="0">Lun</div>
-                        <div class="mc-head" data-d="1">Mar</div>
-                        <div class="mc-head" data-d="2">Mié</div>
-                        <div class="mc-head" data-d="3">Jue</div>
-                        <div class="mc-head" data-d="4">Vie</div>
-                        <div class="mc-row mc-desayuno"><strong>Desayuno</strong><small>7:15 a. m.</small></div>
-                        <div class="mc-cell mc-desayuno" data-d="0"><span>🍞</span><small>Pan con huevo y quinua</small></div>
-                        <div class="mc-cell mc-desayuno" data-d="1"><span>🥣</span><small>Avena con plátano</small></div>
-                        <div class="mc-cell mc-desayuno" data-d="2"><span>🥑</span><small>Pan con palta y queso</small></div>
-                        <div class="mc-cell mc-desayuno" data-d="3"><span>🫔</span><small>Tamal y jugo de papaya</small></div>
-                        <div class="mc-cell mc-desayuno" data-d="4"><span>🍳</span><small>Pan con tortilla de verduras</small></div>
-                        <div class="mc-row mc-media-manana"><strong>Media mañana</strong><small>10:30 a. m.</small></div>
-                        <div class="mc-cell mc-media-manana" data-d="0"><span>🍊</span><small>Mandarina</small></div>
-                        <div class="mc-cell mc-media-manana" data-d="1"><span>🍌</span><small>Plátano</small></div>
-                        <div class="mc-cell mc-media-manana" data-d="2"><span>🥛</span><small>Yogur con fruta</small></div>
-                        <div class="mc-cell mc-media-manana" data-d="3"><span>🥜</span><small>Manzana y maní</small></div>
-                        <div class="mc-cell mc-media-manana" data-d="4"><span>🍈</span><small>Papaya picada</small></div>
-                        <div class="mc-row mc-almuerzo"><strong>Almuerzo</strong><small>1:00 p. m.</small></div>
-                        <div class="mc-cell mc-almuerzo" data-d="0"><span>🍲</span><small>Lentejas con arroz y ensalada</small></div>
-                        <div class="mc-cell mc-almuerzo" data-d="1"><span>🍝</span><small>Tallarines verdes con pollo</small></div>
-                        <div class="mc-cell mc-almuerzo" data-d="2"><span>🍗</span><small>Estofado de pollo con arroz</small></div>
-                        <div class="mc-cell mc-almuerzo" data-d="3"><span>🐟</span><small>Sudado de pescado con arroz</small></div>
-                        <div class="mc-cell mc-almuerzo" data-d="4"><span>🍋</span><small>Ceviche con camote y choclo</small></div>
-                        <div class="mc-row mc-media-tarde"><strong>Media tarde</strong><small>4:30 p. m.</small></div>
-                        <div class="mc-cell mc-media-tarde" data-d="0"><span>🥜</span><small>Frutos secos y fruta</small></div>
-                        <div class="mc-cell mc-media-tarde" data-d="1"><span>🧀</span><small>Pan con queso fresco</small></div>
-                        <div class="mc-cell mc-media-tarde" data-d="2"><span>🍠</span><small>Camote al horno</small></div>
-                        <div class="mc-cell mc-media-tarde" data-d="3"><span>🥛</span><small>Yogur natural</small></div>
-                        <div class="mc-cell mc-media-tarde" data-d="4"><span>🌽</span><small>Choclo con queso</small></div>
-                        <div class="mc-row mc-cena"><strong>Cena</strong><small>8:00 p. m.</small></div>
-                        <div class="mc-cell mc-cena" data-d="0"><span>🥕</span><small>Sopa de verduras</small></div>
-                        <div class="mc-cell mc-cena" data-d="1"><span>🍳</span><small>Tortilla de verduras con ensalada</small></div>
-                        <div class="mc-cell mc-cena" data-d="2"><span>🥚</span><small>Quinua graneada con huevo</small></div>
-                        <div class="mc-cell mc-cena" data-d="3"><span>🍗</span><small>Pollo al horno con ensalada</small></div>
-                        <div class="mc-cell mc-cena" data-d="4"><span>🥔</span><small>Ensalada de pollo y papa</small></div>
-                </div>
+                <div class="meal-chart" id="mealChart"></div>
             </div>
-            <p class="food-disclaimer">Ejemplo orientativo; no reemplaza a un nutricionista.</p>
+            <p class="food-disclaimer">Toca una comida para cambiarla por otra. Ejemplo orientativo; no reemplaza a un nutricionista.</p>
+            <button type="button" class="meal-reset" id="mealReset">Restablecer menú sugerido</button>
 
             <div class="semana-fotos">
                 <figure class="mini-foto"><img src="foto-comiendo.jpg" alt="Universitario comiendo una comida saludable" loading="lazy" onerror="this.remove()"><figcaption>Come con calma</figcaption></figure>
@@ -94,18 +58,18 @@
             <div class="tips-zone">
                 <h3>Tips para tu ciclo</h3>
                 <div class="tips-grid">
-                    <article class="tip"><span>🎒</span><strong>Lleva un snack</strong><p>Una fruta o frutos secos en tu mochila.</p></article>
-                    <article class="tip"><span>💧</span><strong>Agua a la mano</strong><p>Ten siempre tu botella contigo.</p></article>
-                    <article class="tip"><span>📝</span><strong>Come en parciales</strong><p>Separa un rato para comer, aunque estés a full.</p></article>
+                    <article class="tip"><span>1</span><strong>Lleva un snack</strong><p>Una fruta o frutos secos en tu mochila.</p></article>
+                    <article class="tip"><span>2</span><strong>Agua a la mano</strong><p>Ten siempre tu botella contigo.</p></article>
+                    <article class="tip"><span>3</span><strong>Come en parciales</strong><p>Separa un rato para comer, aunque estés a full.</p></article>
                 </div>
             </div>
 
             <aside class="meta30">
-                <div class="meta-medal" aria-hidden="true">🏅</div>
-                <div class="meta-body">
+                <img class="meta-img" src="banner-racha.jpg" alt="Dos universitarios sonriendo mientras estudian en el campus. Texto: Completa tu racha y obtén beneficios" loading="lazy" onerror="this.remove()">
+                <div class="meta-info">
                     <span class="meta-tag">PRÓXIMAMENTE</span>
                     <h3>Completa tu racha de 30 días</h3>
-                    <ul class="meta-perks"><li>🏅 Medalla digital</li><li>🏷 Descuentos aliados</li><li>🎁 Sorteos</li></ul>
+                    <ul class="meta-perks"><li>Medalla digital</li><li>Descuentos aliados</li><li>Sorteos</li></ul>
                     <div class="meta-progress"><div class="retos-bar" aria-hidden="true"><i id="metaBar"></i></div><small id="metaTxt"></small></div>
                 </div>
             </aside>
