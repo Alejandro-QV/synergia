@@ -1561,3 +1561,50 @@ body { background: var(--white); }
     .section-padding { padding-top: 76px; padding-bottom: 76px; }
 }
 
+
+
+/* Panel visual de racha y seguimiento */
+.streak-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    margin: 58px 0 0;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 22px;
+    background: var(--night);
+    color: #fff;
+}
+.streak-copy .section-tag { color: var(--turquoise); }
+.streak-copy h3 {
+    margin: 14px 0;
+    color: #fff;
+    font-family: var(--heading);
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.2;
+}
+.streak-copy h3 span { color: var(--turquoise); }
+.streak-copy p { max-width: 440px; color: rgba(255,255,255,.78); line-height: 1.8; }
+.streak-panel {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 18px;
+    background: rgba(255,255,255,.08);
+}
+.streak-topline { display:flex; justify-content:space-between; gap:12px; color:#fff; font-size:11px; font-weight:700; letter-spacing:1.3px; }
+.streak-status { color:var(--yellow); }
+.streak-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:25px 0; }
+.streak-stats div { display:flex; flex-direction:column; gap:4px; }
+.streak-stats strong { color:var(--yellow); font-size:clamp(27px,3vw,36px); line-height:1; }
+.streak-stats span { color:rgba(255,255,255,.72); font-size:9px; font-weight:700; letter-spacing:.7px; }
+.streak-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+.streak-days div { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.streak-days b { color:rgba(255,255,255,.7); font-size:11px; }
+.streak-days span { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--turquoise); color:var(--night); font-weight:800; }
+.streak-note { margin-top:18px; color:rgba(255,255,255,.78); font-size:12px; text-align:center; }
+@media(max-width:760px) {
+    .streak-preview { grid-template-columns:1fr; gap:25px; margin-top:40px; padding:24px; }
+    .streak-panel { padding:18px; }
+    .streak-days { gap:4px; }
+    .streak-days span { width:28px; height:28px; }
+}
