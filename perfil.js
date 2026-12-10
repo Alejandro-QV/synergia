@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("pAvatar").textContent = user.nombre.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
     $("pName").textContent = user.nombre;
     $("pMail").textContent = user.correo;
-    $("pUni").textContent = user.universidad || "";
+    $("pUni").textContent = [user.universidad, user.ciclo].filter(Boolean).join(" · ");
 
     const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     const addDays = (d, n) => { const c = new Date(d); c.setDate(c.getDate() + n); return c; };
