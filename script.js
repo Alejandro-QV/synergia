@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } };
     const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } };
+    // La sesión dura solo mientras la pestaña está abierta; las cuentas sí se conservan
+    const readSession = () => { try { return JSON.parse(sessionStorage.getItem("synergia_sesion") || "null"); } catch (e) { return null; } };
+    const writeSession = value => { try { sessionStorage.setItem("synergia_sesion", JSON.stringify(value)); } catch (e) { /* sin acceso */ } };
     const toHex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, "0")).join("");
     const hash = async (password, salt) => {
         if (!window.crypto || !crypto.subtle) throw new Error("crypto");
@@ -15,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cuentas = read("synergia_cuentas") || [];
         cuentas.push({ ...datos, salt, clave: await hash(clave, salt), fecha: new Date().toISOString() });
         if (!write("synergia_cuentas", cuentas)) throw new Error("storage");
-        write("synergia_sesion", { nombre: datos.nombre, correo: datos.correo, universidad: datos.universidad, ciclo: datos.ciclo });
+        writeSession({ nombre: datos.nombre, correo: datos.correo, universidad: datos.universidad, ciclo: datos.ciclo });
     };
 
     // Menú de navegación para dispositivos móviles
@@ -306,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
             forms.forEach(form => { form.hidden = form.dataset.panel !== name; });
         };
 
-        const user = read("synergia_sesion");
+        const user = readSession();
         if (user && navAuth) {
             navAuth.firstChild.textContent = "Mi perfil · " + user.nombre.split(" ")[0] + " ";
         }
@@ -329,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (link.closest(".footer")) return;
             link.addEventListener("click", event => {
                 event.preventDefault();
-                if (read("synergia_sesion")) goProfile(); else openModal();
+                if (readSession()) goProfile(); else openModal();
             });
         });
 
@@ -401,15 +404,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     say(form, "Correo o contraseña incorrectos.", "error");
                     return;
                 }
-                write("synergia_sesion", { nombre: cuenta.nombre, correo, universidad: cuenta.universidad || "", ciclo: cuenta.ciclo || "" });
+                writeSession({ nombre: cuenta.nombre, correo, universidad: cuenta.universidad || "", ciclo: cuenta.ciclo || "" });
                 goProfile();
             } catch (e) {
                 say(form, "No se pudo iniciar sesión. Abre el sitio con https.", "error");
             }
         });
 
+        // Sin sesión iniciada, se pide iniciar sesión al abrir la página
+        if (!user) openModal();
+
         document.getElementById("demoBtn").addEventListener("click", () => {
-            write("synergia_sesion", DEMO);
+            writeSession(DEMO);
             goProfile();
         });
     }
