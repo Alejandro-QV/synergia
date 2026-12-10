@@ -1,5 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Cuentas (demo sin servidor): las usan el formulario y la ventana de acceso
+
+    const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } };
+    const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } };
+    const toHex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, "0")).join("");
+    const hash = async (password, salt) => {
+        if (!window.crypto || !crypto.subtle) throw new Error("crypto");
+        return toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + password)));
+    };
+    const existsAccount = correo => (read("synergia_cuentas") || []).some(c => c.correo === correo);
+    const createAccount = async ({ clave, ...datos }) => {
+        const salt = crypto.getRandomValues(new Uint8Array(8)).join("");
+        const cuentas = read("synergia_cuentas") || [];
+        cuentas.push({ ...datos, salt, clave: await hash(clave, salt), fecha: new Date().toISOString() });
+        if (!write("synergia_cuentas", cuentas)) throw new Error("storage");
+        write("synergia_sesion", { nombre: datos.nombre, correo: datos.correo, universidad: datos.universidad, ciclo: datos.ciclo });
+    };
+
     // Menú de navegación para dispositivos móviles
 
     const menuToggle = document.getElementById("menuToggle");
@@ -183,6 +201,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 message = "Escribe tu nombre completo.";
             } else if (input.name === "correo" && !emailPattern.test(value)) {
                 message = "Ingresa un correo válido.";
+            } else if (input.name === "clave" && input.value.length < 8) {
+                message = "Usa al menos 8 caracteres.";
+            } else if (input.name === "clave2" && input.value !== joinForm.elements.clave.value) {
+                message = "Las contraseñas no coinciden.";
             }
 
             setError(input, message);
@@ -217,9 +239,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 nombre: data.nombre.trim(),
                 correo: data.correo.trim().toLowerCase(),
                 universidad: data.universidad.trim(),
+                ciclo: data.ciclo,
                 interes: data.interes,
                 fecha: new Date().toISOString()
             };
+
+            if (existsAccount(record.correo)) {
+                status.className = "form-status error";
+                status.textContent = "Ese correo ya tiene una cuenta. Inicia sesión.";
+                return;
+            }
 
             submitButton.disabled = true;
             status.textContent = "Enviando tu registro...";
@@ -228,27 +257,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 const endpoint = joinForm.dataset.endpoint;
 
                 if (endpoint) {
+                    // La contraseña nunca se envía al servicio de registros
                     const response = await fetch(endpoint, {
                         method: "POST",
                         headers: { "Content-Type": "application/json", "Accept": "application/json" },
                         body: JSON.stringify(record)
                     });
                     if (!response.ok) throw new Error("Respuesta no válida");
-                } else {
-                    // Sin servidor configurado: se guarda solo en este navegador
-                    let saved = [];
-                    try { saved = JSON.parse(localStorage.getItem("synergia_registros") || "[]"); } catch (e) { saved = []; }
-                    if (saved.some(item => item.correo === record.correo)) {
-                        status.className = "form-status error";
-                        status.textContent = "Este correo ya está registrado.";
-                        submitButton.disabled = false;
-                        return;
-                    }
-                    saved.push(record);
-                    try { localStorage.setItem("synergia_registros", JSON.stringify(saved)); } catch (e) { /* almacenamiento no disponible */ }
                 }
 
-                try { localStorage.setItem("synergia_sesion", JSON.stringify({ nombre: record.nombre, correo: record.correo, universidad: record.universidad })); } catch (e) { /* sin acceso */ }
+                await createAccount({ ...record, clave: data.clave });
                 joinForm.reset();
                 fields.forEach(input => setError(input, ""));
                 setTimeout(() => { window.location.href = "perfil.html"; }, 900);
@@ -277,15 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const DEMO = { nombre: "Valeria Fernandez Vargas", correo: "valeriafv@gmail.com", universidad: "Universidad Tecnológica del Perú", demo: true };
         let lastFocus = null;
 
-        const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } };
-        const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } };
         const goProfile = () => { window.location.href = "perfil.html"; };
-
-        const toHex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, "0")).join("");
-        const hash = async (password, salt) => {
-            if (!window.crypto || !crypto.subtle) throw new Error("crypto");
-            return toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + password)));
-        };
 
         const showTab = name => {
             tabs.forEach(tab => {
@@ -343,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         const check = form => {
             let ok = true;
-            form.querySelectorAll("input").forEach(input => {
+            form.querySelectorAll("input:not([type=checkbox]), select").forEach(input => {
                 const v = input.value.trim();
                 let msg = "";
                 if (!v) msg = "Este campo es obligatorio.";
@@ -353,6 +363,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 else if (input.name === "clave2" && input.value !== form.elements.clave.value) msg = "Las contraseñas no coinciden.";
                 ok = fail(input, msg) && ok;
             });
+            const acepto = form.elements.acepto;
+            if (acepto) {
+                form.querySelector(".check-error").textContent = acepto.checked ? "" : "Debes aceptar para registrarte.";
+                acepto.setAttribute("aria-invalid", acepto.checked ? "false" : "true");
+                ok = acepto.checked && ok;
+            }
             if (!ok) { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); }
             return ok;
         };
@@ -363,14 +379,9 @@ document.addEventListener("DOMContentLoaded", () => {
             say(form, "");
             if (!check(form)) return;
             const correo = form.elements.correo.value.trim().toLowerCase();
-            const cuentas = read("synergia_cuentas") || [];
-            if (cuentas.some(c => c.correo === correo)) { say(form, "Ese correo ya tiene una cuenta. Inicia sesión.", "error"); return; }
+            if (existsAccount(correo)) { say(form, "Ese correo ya tiene una cuenta. Inicia sesión.", "error"); return; }
             try {
-                const salt = crypto.getRandomValues(new Uint8Array(8)).join("");
-                const nueva = { nombre: form.elements.nombre.value.trim(), correo, universidad: form.elements.universidad.value.trim(), salt, clave: await hash(form.elements.clave.value, salt), fecha: new Date().toISOString() };
-                cuentas.push(nueva);
-                if (!write("synergia_cuentas", cuentas)) throw new Error("storage");
-                write("synergia_sesion", { nombre: nueva.nombre, correo, universidad: nueva.universidad });
+                await createAccount({ nombre: form.elements.nombre.value.trim(), correo, universidad: form.elements.universidad.value.trim(), ciclo: form.elements.ciclo.value, clave: form.elements.clave.value });
                 say(form, "¡Cuenta creada! Abriendo tu perfil...", "ok");
                 goProfile();
             } catch (e) {
@@ -390,7 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     say(form, "Correo o contraseña incorrectos.", "error");
                     return;
                 }
-                write("synergia_sesion", { nombre: cuenta.nombre, correo, universidad: cuenta.universidad || "" });
+                write("synergia_sesion", { nombre: cuenta.nombre, correo, universidad: cuenta.universidad || "", ciclo: cuenta.ciclo || "" });
                 goProfile();
             } catch (e) {
                 say(form, "No se pudo iniciar sesión. Abre el sitio con https.", "error");
