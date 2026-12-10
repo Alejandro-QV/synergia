@@ -1,19 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#184194">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
     <meta name="description" content="Synergia promueve hábitos saludables en estudiantes universitarios mediante movimiento, alimentación y descanso.">
     <title>Synergia | Hábitos saludables</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4ea2'/%3E%3Cpath d='M42 17C35 7 18 12 18 24c0 8 8 11 17 15 9 4 11 10 5 17-7 8-23 4-28-4' fill='none' stroke='%234abcc3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='10' r='5' fill='%23fcbf0a'/%3E%3C/svg%3E">
     <meta property="og:title" content="Synergia | Hábitos saludables">
     <meta property="og:description" content="Activa tu modo bienestar. Tu ritmo, tu equilibrio. Bienestar universitario.">
-    <link rel="stylesheet" href="styles.css?v=synergia-streak-visible-3">
+    <link rel="stylesheet" href="styles.css?v=synergia-ui-polish-1">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <header class="header" id="inicio">
         <nav class="navbar container">
@@ -40,7 +43,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
 
         <section class="hero">
             <div class="hero-decoration decoration-one"></div>
@@ -375,11 +378,11 @@
                     </div>
                     <div class="community-photos">
                         <figure class="community-photo community-photo-main">
-                            <img src="https://portal.andina.pe/EDPfotografia3/Thumbnail/2020/10/14/000718184W.jpg" alt="Estudiantes universitarios compartiendo materiales en un campus peruano">
+                            <img loading="lazy" decoding="async" src="https://portal.andina.pe/EDPfotografia3/Thumbnail/2020/10/14/000718184W.jpg" alt="Estudiantes universitarios compartiendo materiales en un campus peruano">
                             <figcaption>Fuente: <a href="https://andina.pe/agencia/noticia-proximo-a-elegir-una-carrera-profesional-sigue-estos-consejos-para-encontrar-tu-vocacion-881164.aspx" target="_blank" rel="noopener noreferrer">Agencia Andina</a></figcaption>
                         </figure>
                         <figure class="community-photo community-photo-side">
-                            <img src="https://www.uss.edu.pe/uss/document/FileInv/salaprensa/Departamento-Acad%C3%A9mico-de-Estudios-Generales-Proponen-Plan-Lector-Universitario-y-I-Concurso-de-infograf%C3%ADa-Lectores-por-siempre.jpg" alt="Estudiantes universitarias estudiando juntas en un espacio abierto">
+                            <img loading="lazy" decoding="async" src="https://www.uss.edu.pe/uss/document/FileInv/salaprensa/Departamento-Acad%C3%A9mico-de-Estudios-Generales-Proponen-Plan-Lector-Universitario-y-I-Concurso-de-infograf%C3%ADa-Lectores-por-siempre.jpg" alt="Estudiantes universitarias estudiando juntas en un espacio abierto">
                             <figcaption>Fuente: <a href="https://saladeprensa.uss.edu.pe/Sala-Prensa-Departamento-Acad%C3%A9mico-de-Estudios-Generales-Proponen-Plan-Lector-Universitario-y-I-Concurso-de-infograf%C3%ADa-Lectores-por-siempre" target="_blank" rel="noopener noreferrer">Universidad Señor de Sipán</a></figcaption>
                         </figure>
                     </div>
@@ -561,6 +564,6 @@
         </div>
     </footer>
 
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Volver arriba">↑</button>
 </body>
 </html>
-
