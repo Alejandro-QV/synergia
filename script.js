@@ -150,4 +150,115 @@ document.addEventListener("DOMContentLoaded", () => {
         sections.forEach(section => spy.observe(section));
     }
 
+
+    // Formulario de registro
+
+    const joinForm = document.getElementById("joinForm");
+
+    if (joinForm) {
+
+        const status = document.getElementById("joinStatus");
+        const submitButton = joinForm.querySelector(".form-submit");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        const setError = (input, message) => {
+            const box = input.closest(".form-field, .form-check");
+            const error = input.type === "checkbox"
+                ? joinForm.querySelector(".check-error")
+                : box.querySelector(".field-error");
+            if (box && box.classList.contains("form-field")) box.classList.toggle("invalid", Boolean(message));
+            if (error) error.textContent = message;
+            input.setAttribute("aria-invalid", message ? "true" : "false");
+        };
+
+        const validate = input => {
+            const value = input.value.trim();
+            let message = "";
+
+            if (input.type === "checkbox") {
+                if (!input.checked) message = "Debes aceptar para registrarte.";
+            } else if (!value) {
+                message = "Este campo es obligatorio.";
+            } else if (input.name === "nombre" && value.length < 3) {
+                message = "Escribe tu nombre completo.";
+            } else if (input.name === "correo" && !emailPattern.test(value)) {
+                message = "Ingresa un correo válido.";
+            }
+
+            setError(input, message);
+            return !message;
+        };
+
+        const fields = [...joinForm.querySelectorAll("input[required], select[required]")];
+
+        fields.forEach(input => {
+            input.addEventListener("blur", () => validate(input));
+            input.addEventListener("input", () => {
+                if (input.getAttribute("aria-invalid") === "true") validate(input);
+            });
+        });
+
+        joinForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            status.className = "form-status";
+            status.textContent = "";
+
+            const results = fields.map(validate);
+            if (results.includes(false)) {
+                const firstInvalid = fields.find(input => input.getAttribute("aria-invalid") === "true");
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+
+            const data = Object.fromEntries(new FormData(joinForm).entries());
+            if (data.sitio_web) return; // trampa anti-spam
+
+            const record = {
+                nombre: data.nombre.trim(),
+                correo: data.correo.trim().toLowerCase(),
+                universidad: data.universidad.trim(),
+                interes: data.interes,
+                fecha: new Date().toISOString()
+            };
+
+            submitButton.disabled = true;
+            status.textContent = "Enviando tu registro...";
+
+            try {
+                const endpoint = joinForm.dataset.endpoint;
+
+                if (endpoint) {
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify(record)
+                    });
+                    if (!response.ok) throw new Error("Respuesta no válida");
+                } else {
+                    // Sin servidor configurado: se guarda solo en este navegador
+                    let saved = [];
+                    try { saved = JSON.parse(localStorage.getItem("synergia_registros") || "[]"); } catch (e) { saved = []; }
+                    if (saved.some(item => item.correo === record.correo)) {
+                        status.className = "form-status error";
+                        status.textContent = "Este correo ya está registrado.";
+                        submitButton.disabled = false;
+                        return;
+                    }
+                    saved.push(record);
+                    try { localStorage.setItem("synergia_registros", JSON.stringify(saved)); } catch (e) { /* almacenamiento no disponible */ }
+                }
+
+                joinForm.reset();
+                fields.forEach(input => setError(input, ""));
+                status.className = "form-status ok";
+                status.textContent = "¡Listo, " + record.nombre.split(" ")[0] + "! Ya eres parte de Synergia.";
+            } catch (error) {
+                status.className = "form-status error";
+                status.textContent = "No pudimos enviar tu registro. Inténtalo de nuevo en unos minutos.";
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    }
+
 });
